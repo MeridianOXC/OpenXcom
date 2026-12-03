@@ -1749,8 +1749,8 @@ void SavedGame::getAvailableResearchProjects(std::vector<RuleResearch *> &projec
 		{
 			unlocked.push_back(unl);
 		}
-		sortReserchVector(unlocked);
 	}
+	sortReserchVector(unlocked);
 
 	// Create a list of research topics available for research in the given base
 	for (const auto& pair : mod->getResearchMap())
