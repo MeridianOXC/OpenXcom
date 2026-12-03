@@ -479,7 +479,7 @@ namespace OpenXcom
 					{
 						ss << numberAbs * 1;
 					}
-					if (item.first == "flatHundred")
+					else if (item.first == "flatHundred")
 					{
 						ss << numberAbs * pow(100, power);
 					}
