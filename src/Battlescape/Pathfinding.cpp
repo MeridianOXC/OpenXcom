@@ -207,6 +207,8 @@ bool Pathfinding::aStarPath(Position startPosition, Position endPosition, Battle
 		currentNode->setChecked();
 		if (currentPos == endPosition) // We found our target.
 		{
+			_totalTUCost = currentNode->getTUCost(missile);
+
 			_path.clear();
 			PathfindingNode *pf = currentNode;
 			while (pf->getPrevNode())
