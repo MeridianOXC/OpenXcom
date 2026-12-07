@@ -838,7 +838,7 @@ void BattlescapeState::init()
 	_txtTooltip->setText("");
 	_btnReserveKneel->toggle(_save->getKneelReserved());
 	_battleGame->setKneelReserved(_save->getKneelReserved());
-	if (_autosave > 0 && !_save->isPreview())
+	if (_autosave > 0 && !_save->isPreview() && !_battleGame->isBusy())
 	{
 		int currentTurn = _autosave;
 		_autosave = 0;
