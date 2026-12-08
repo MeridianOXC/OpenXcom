@@ -55,11 +55,23 @@ namespace OpenXcom
 		addStat("STR_REAR_ARMOR", armor->getRearArmor());
 		addStat("STR_UNDER_ARMOR", armor->getUnderArmor());
 
-		_lstInfo->addRow(0);
-		++_row;
+		int counter = 1;
+		bool first = false;
+		auto checkForNextSection = [&]
+		{
+			if (counter > 0 && first)
+			{
+				first = false;
+				counter = 0;
+				_lstInfo->addRow(0);
+				++_row;
+			}
+			counter++;
+		};
 
 		if (Options::oxcePediaSortResistances == 0)
 		{
+			first = true;
 			// Add damage modifiers
 			for (int i = 0; i < DAMAGE_TYPES; ++i)
 			{
@@ -68,15 +80,15 @@ namespace OpenXcom
 				std::string damage = getDamageTypeText(dt);
 				if (percentage != 100 && damage != "STR_UNKNOWN")
 				{
+					checkForNextSection();
 					addModifier(damage, Unicode::formatPercentage(percentage));
 				}
 			}
 		}
 		else
 		{
+			first = true;
 			// Add resistances
-			int counter = 0;
-			bool first = true;
 			for (int i = 0; i < DAMAGE_TYPES; ++i)
 			{
 				ItemDamageType dt = (ItemDamageType)i;
@@ -84,12 +96,13 @@ namespace OpenXcom
 				std::string damage = getDamageTypeText(dt);
 				if (percentage < 100 && damage != "STR_UNKNOWN")
 				{
+					checkForNextSection();
 					addModifier(damage, Unicode::formatPercentage(percentage));
-					counter++;
 				}
 			}
 			if (Options::oxcePediaSortResistances >= 2)
 			{
+				first = true;
 				// Add standard damage (100%)
 				for (int i = 0; i < DAMAGE_TYPES; ++i)
 				{
@@ -98,15 +111,8 @@ namespace OpenXcom
 					std::string damage = getDamageTypeText(dt);
 					if (percentage == 100 && damage != "STR_UNKNOWN")
 					{
-						if (counter > 0 && first)
-						{
-							first = false;
-							counter = 0;
-							_lstInfo->addRow(0);
-							++_row;
-						}
+						checkForNextSection();
 						addModifier(damage, Unicode::formatPercentage(percentage));
-						counter++;
 					}
 				}
 			}
@@ -119,20 +125,14 @@ namespace OpenXcom
 				std::string damage = getDamageTypeText(dt);
 				if (percentage > 100 && damage != "STR_UNKNOWN")
 				{
-					if (counter > 0 && first)
-					{
-						first = false;
-						counter = 0;
-						_lstInfo->addRow(0);
-						++_row;
-					}
+					checkForNextSection();
 					addModifier(damage, Unicode::formatPercentage(percentage));
 				}
 			}
 		}
 
-		_lstInfo->addRow(0);
-		++_row;
+		first = true;
+		checkForNextSection();
 
 		// Add unit stats
 		addStat("STR_TIME_UNITS", armor->getStats()->tu, true);
